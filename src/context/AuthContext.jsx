@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from "react";
+import queryClient from "../lib/queryClient";
 
 export const AuthContext = createContext(null);
 
@@ -18,6 +19,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = (userData, tokenValue) => {
+    queryClient.clear();
     localStorage.setItem("token", tokenValue);
     localStorage.setItem("user", JSON.stringify(userData));
     setToken(tokenValue);
@@ -29,6 +31,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("user");
     setToken(null);
     setUser(null);
+    queryClient.clear();
   };
 
   return (

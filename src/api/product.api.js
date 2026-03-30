@@ -1,7 +1,7 @@
 import apiClient from "./client";
 
-export const getProducts = () =>
-  apiClient.get("/products").then((res) => res.data);
+export const getProducts = ({ page = 1, limit = 10, search = "" } = {}) =>
+  apiClient.get("/products", { params: { page, limit, ...(search && { search }) } }).then((res) => res.data);
 
 export const getProductById = (id) =>
   apiClient.get(`/products/${id}`).then((res) => res.data);

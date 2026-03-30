@@ -1,4 +1,3 @@
-import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -6,7 +5,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  TablePagination,
   Paper,
   IconButton,
   Chip,
@@ -15,21 +13,6 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 export default function ProductTable({ products, onEdit, onDelete }) {
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-
-  const paginatedProducts = useMemo(
-    () => products.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [products, page, rowsPerPage]
-  );
-
-  const handleChangePage = (_event, newPage) => setPage(newPage);
-
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
   return (
     <Paper>
       <TableContainer>
@@ -44,7 +27,7 @@ export default function ProductTable({ products, onEdit, onDelete }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {paginatedProducts.map((product) => (
+            {products.map((product) => (
               <TableRow key={product.id} hover>
                 <TableCell>{product.name}</TableCell>
                 <TableCell sx={{ maxWidth: 200 }}>
@@ -72,16 +55,6 @@ export default function ProductTable({ products, onEdit, onDelete }) {
           </TableBody>
         </Table>
       </TableContainer>
-      <TablePagination
-        component="div"
-        count={products.length}
-        page={page}
-        onPageChange={handleChangePage}
-        rowsPerPage={rowsPerPage}
-        onRowsPerPageChange={handleChangeRowsPerPage}
-        rowsPerPageOptions={[5, 10, 25]}
-        labelRowsPerPage="Filas por página"
-      />
     </Paper>
   );
 }

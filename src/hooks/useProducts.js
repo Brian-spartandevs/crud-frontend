@@ -7,10 +7,10 @@ import {
   deleteProduct,
 } from "../api/product.api";
 
-export function useProducts() {
+export function useProducts({ page = 1, limit = 10, search = "" } = {}) {
   return useQuery({
-    queryKey: ["products"],
-    queryFn: getProducts,
+    queryKey: ["products", page, limit, search],
+    queryFn: () => getProducts({ page, limit, search }),
   });
 }
 
